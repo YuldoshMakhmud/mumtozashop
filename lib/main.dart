@@ -18,6 +18,9 @@ import 'package:mumtozashop/views/checkout/checkout_page.dart';
 import 'package:mumtozashop/views/coupons/coupons_page.dart';
 import 'package:mumtozashop/views/products/product_details_page.dart';
 import 'package:mumtozashop/views/products/show_products_page.dart';
+import 'package:mumtozashop/views/skinTest/skin_test_intro_page.dart';
+import 'package:mumtozashop/views/skinTest/skin_test_questions_page.dart';
+import 'package:mumtozashop/views/skinTest/skin_test_result_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -69,6 +72,9 @@ class MyApp extends StatelessWidget {
           "/support": (context) => SupportPage(),
           "/orders": (context) => OrdersPage(),
           "/order_details": (context) => OrderDetailsPage(),
+          "/skin_test": (context) => const SkinTestIntroPage(),
+          "/skin_test_questions": (context) => const SkinTestQuestionsPage(),
+          "/skin_test_result": (context) => const SkinTestResultPage(),
         },
       ),
     );

@@ -27,6 +27,7 @@ dependencies:
   url_launcher: ^6.1.10
   easy_localization: ^3.0.7
   connectivity_plus: ^6.0.5
+  firebase_ai: ^4.0.0
 
 dev_dependencies:
   flutter_test:
