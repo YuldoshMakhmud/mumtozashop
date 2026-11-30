@@ -2,7 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:mumtozashop/providers/cart_provider.dart';
 import 'package:mumtozashop/providers/user_provider.dart';
+import 'package:mumtozashop/viewModel/auth_view_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -32,6 +34,89 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Widget dividerWidget() {
     return const Divider(thickness: 0.8, indent: 16, endIndent: 16);
+  }
+
+  /// Akkauntni o'chirish: ogohlantirish + parolni tasdiqlash.
+  Future<void> confirmAndDeleteAccount() async {
+    final passwordController = TextEditingController();
+    bool isDeleting = false;
+    String? errorText;
+
+    final deleted = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: Text("Delete Account".tr()),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text("delete_account_warning".tr()),
+              const SizedBox(height: 16),
+              TextField(
+                controller: passwordController,
+                obscureText: true,
+                enabled: !isDeleting,
+                decoration: InputDecoration(
+                  labelText: "password".tr(),
+                  errorText: errorText,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: isDeleting ? null : () => Navigator.pop(dialogContext, false),
+              child: Text("Cancel".tr()),
+            ),
+            TextButton(
+              onPressed: isDeleting
+                  ? null
+                  : () async {
+                      final password = passwordController.text.trim();
+                      if (password.isEmpty) {
+                        setDialogState(() => errorText = "Password cannot be empty.".tr());
+                        return;
+                      }
+                      setDialogState(() {
+                        isDeleting = true;
+                        errorText = null;
+                      });
+                      final result = await AuthViewModel().deleteCurrentUserAccount(password: password);
+                      if (!dialogContext.mounted) return;
+                      if (result == "deleted") {
+                        Navigator.pop(dialogContext, true);
+                      } else {
+                        setDialogState(() {
+                          isDeleting = false;
+                          errorText = result;
+                        });
+                      }
+                    },
+              child: isDeleting
+                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : Text("Delete".tr(), style: const TextStyle(color: Colors.red)),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    passwordController.dispose();
+
+    if (deleted != true || !mounted) return;
+
+    Provider.of<UserProvider>(context, listen: false).declineProvider();
+    Provider.of<CartProvider>(context, listen: false).declineProvider();
+    await FirebaseAuth.instance.signOut();
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Your account has been deleted.".tr())),
+    );
+    Navigator.pushNamedAndRemoveUntil(context, "/login", (route) => false);
   }
 
   @override
@@ -167,6 +252,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   (route) => true,
                 );
               },
+            ),
+            dividerWidget(),
+
+            buildItem(
+              icon: Icons.delete_forever_outlined,
+              title: "Delete Account".tr(),
+              iconColor: Colors.red,
+              onTap: confirmAndDeleteAccount,
             ),
           ],
         ),

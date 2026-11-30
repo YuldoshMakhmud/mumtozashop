@@ -69,5 +69,11 @@
   "nPlease check your internet connection and try again": "Проверьте подключение к интернету и попробуйте снова",
   "Try Againn": "Попробовать снова",
   "Currently out of stock": "В данный момент отсутствует",
-  "Available quantity": "Доступное количество"
+  "Available quantity": "Доступное количество",
+  "Delete Account": "Удалить аккаунт",
+  "delete_account_warning": "Ваш аккаунт, профиль и корзина будут удалены навсегда. Это действие нельзя отменить. Введите пароль для подтверждения.",
+  "Cancel": "Отмена",
+  "Delete": "Удалить",
+  "Password cannot be empty.": "Пароль не может быть пустым.",
+  "Your account has been deleted.": "Ваш аккаунт удалён."
 }
