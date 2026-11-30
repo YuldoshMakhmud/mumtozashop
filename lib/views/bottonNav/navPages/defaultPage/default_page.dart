@@ -4,6 +4,7 @@ import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/bannerContainer
 import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/category_container.dart';
 import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/coupon_container.dart';
 import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/promo_carousel_slider_container.dart';
+import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/skin_test_banner.dart';
 import 'package:mumtozashop/views/widgets/segment_title.dart';
 
 class DefaultPage extends StatefulWidget {
@@ -84,6 +85,9 @@ class _DefaultPageState extends State<DefaultPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 9),
+              SkinTestBanner(),
+              SizedBox(height: 21),
+
               SegmentTitle(titleSegment: "exclusive_offers".tr()),
               SizedBox(height: 9),
               PromoCarouselSliderContainer(),
