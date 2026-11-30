@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:mumtozashop/providers/user_provider.dart';
 import 'package:mumtozashop/viewModel/auth_view_model.dart';
+import 'package:provider/provider.dart';
 
 class CreateAccountPage extends StatefulWidget {
   const CreateAccountPage({super.key});
@@ -117,6 +119,9 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                           )
                           .then((status) {
                             if (status == "SignUp Successful") {
+                              // Yangi foydalanuvchi ma'lumotlarini yuklash (login'dagi kabi)
+                              Provider.of<UserProvider>(context, listen: false).getUserData();
+
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(

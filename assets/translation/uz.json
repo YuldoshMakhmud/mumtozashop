@@ -69,5 +69,11 @@
   "nPlease check your internet connection and try again": "Iltimos, internet aloqangizni tekshiring va qayta urinib ko‘ring",
   "Try Againn": "Qayta urinib ko‘rish",
   "Currently out of stock": "Hozirda mavjud emas",
-  "Available quantity": "Mavjud miqdor"
+  "Available quantity": "Mavjud miqdor",
+  "Delete Account": "Akkauntni o‘chirish",
+  "delete_account_warning": "Akkauntingiz, profilingiz va savatchangiz butunlay o‘chiriladi. Buni qaytarib bo‘lmaydi. Tasdiqlash uchun parolingizni kiriting.",
+  "Cancel": "Bekor qilish",
+  "Delete": "O‘chirish",
+  "Password cannot be empty.": "Parol bo‘sh bo‘lishi mumkin emas",
+  "Your account has been deleted.": "Akkauntingiz o‘chirildi."
 }
