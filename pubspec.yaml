@@ -28,6 +28,7 @@ dependencies:
   easy_localization: ^3.0.7
   connectivity_plus: ^6.0.5
   firebase_ai: ^4.0.0
+  firebase_app_check: ^0.4.9
 
 dev_dependencies:
   flutter_test:

@@ -15,9 +15,10 @@ class SkinLimitReachedException implements Exception {}
 /// testdagi tayyor javob variantlari yuboriladi, erkin matn yo'q, shuning
 /// uchun bu model faqat teri tahlili uchun ishlatiladi.
 class SkinAnalysisViewModel {
+  // Birinchi tez va barqaror model, band bo'lsa zaxira model
   static const List<String> _models = [
-    "gemini-3.5-flash",
     "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
   ];
 
   /// Bir foydalanuvchi uchun kunlik test limiti.
@@ -127,26 +128,39 @@ Rules:
   ) async {
     Object? lastError;
     for (final modelName in _models) {
-      try {
-        final model = FirebaseAI.googleAI().generativeModel(
-          model: modelName,
-          systemInstruction: _systemInstruction(lang, categories),
-          generationConfig: GenerationConfig(
-            responseMimeType: "application/json",
-            responseSchema: _responseSchema,
-            temperature: 0.4,
-          ),
-        );
-        final response = await model.generateContent([
-          Content.text("Questionnaire answers:\n$answersText"),
-        ]);
-        final text = response.text;
-        if (text == null || text.trim().isEmpty) {
-          throw const FormatException("Empty response");
+      final model = FirebaseAI.googleAI().generativeModel(
+        model: modelName,
+        systemInstruction: _systemInstruction(lang, categories),
+        generationConfig: GenerationConfig(
+          responseMimeType: "application/json",
+          responseSchema: _responseSchema,
+          temperature: 0.4,
+        ),
+      );
+
+      // Model band bo'lsa (500/503) bir marta qayta urinamiz, keyin zaxira modelga o'tamiz
+      for (int attempt = 0; attempt < 2; attempt++) {
+        try {
+          final response = await model
+              .generateContent([
+                Content.text("Questionnaire answers:\n$answersText"),
+              ])
+              .timeout(const Duration(seconds: 30));
+          final text = response.text;
+          if (text == null || text.trim().isEmpty) {
+            throw const FormatException("Empty response");
+          }
+          return jsonDecode(text) as Map<String, dynamic>;
+        } catch (e) {
+          lastError = e;
+          final message = e.toString();
+          final isBusy = message.contains("[500]") ||
+              message.contains("[503]") ||
+              message.contains("high demand") ||
+              message.contains("overloaded");
+          if (!isBusy || attempt == 1) break;
+          await Future.delayed(const Duration(seconds: 2));
         }
-        return jsonDecode(text) as Map<String, dynamic>;
-      } catch (e) {
-        lastError = e;
       }
     }
     throw lastError ?? Exception("Skin analysis failed");
