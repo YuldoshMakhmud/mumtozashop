@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:659157662092:android:dbc5a178d7dde698aa3ea9",
+        "android_client_info": {
+          "package_name": "uz.mumtozashop.mcosmetics"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBf33LqWFc8aOau_vPfIpMLsWaP52Zy6Tg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:659157662092:android:f0d90163f50755d4aa3ea9",
         "android_client_info": {
           "package_name": "uz.mumtozashop.mumtozashop"

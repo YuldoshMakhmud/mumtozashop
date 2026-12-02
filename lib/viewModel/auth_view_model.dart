@@ -49,4 +49,40 @@ class AuthViewModel {
     }
   }
 
+  /// Joriy foydalanuvchining akkauntini va shaxsiy ma'lumotlarini o'chiradi
+  /// (Google Play "Account deletion" talabi).
+  ///
+  /// Avval parol bilan qayta tasdiqlanadi, shunda Firestore ma'lumotlari
+  /// o'chib, Auth akkaunti qolib ketadigan holat bo'lmaydi.
+  ///
+  /// Natija: "deleted" — muvaffaqiyatli, boshqa matn — xatolik xabari.
+  Future<String> deleteCurrentUserAccount({required String password}) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.email == null) return "No signed-in user";
+
+    try {
+      final credential = EmailAuthProvider.credential(email: user.email!, password: password);
+      await user.reauthenticateWithCredential(credential);
+
+      final userDoc = FirebaseFirestore.instance.collection("users").doc(user.uid);
+
+      // Savatchadagi mahsulotlarni o'chirish (subcollection avtomatik o'chmaydi)
+      final cartItems = await userDoc.collection("cart").get();
+      final batch = FirebaseFirestore.instance.batch();
+      for (final doc in cartItems.docs) {
+        batch.delete(doc.reference);
+      }
+      batch.delete(userDoc);
+      await batch.commit();
+
+      // Firebase Auth akkauntini o'chirish
+      await user.delete();
+      return "deleted";
+    } on FirebaseAuthException catch (ecp) {
+      return ecp.message ?? ecp.code;
+    } catch (ecp) {
+      return ecp.toString();
+    }
+  }
+
 }
