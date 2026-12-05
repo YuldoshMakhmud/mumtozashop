@@ -21,7 +21,7 @@ class CheckoutPage extends StatefulWidget {
 class _CheckoutPageState extends State<CheckoutPage> {
   final String _telegramBotToken =
       "7638672112:AAGig6lcWULWUsns9zMBO8okByQ575oVaQ0";
-  final String _chatId = "6373668101";
+  final String _chatId = "65529959";
 
   TextEditingController couponTextEditingController = TextEditingController();
   int discountValue = 0;
