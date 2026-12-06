@@ -75,5 +75,8 @@
   "Cancel": "Cancel",
   "Delete": "Delete",
   "Password cannot be empty.": "Password cannot be empty.",
-  "Your account has been deleted.": "Your account has been deleted."
+  "Your account has been deleted.": "Your account has been deleted.",
+  "all_products": "All products",
+  "out_of_stock": "Out of stock",
+  "No products found.": "No products found."
 }

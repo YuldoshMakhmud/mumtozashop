@@ -75,5 +75,8 @@
   "Cancel": "Отмена",
   "Delete": "Удалить",
   "Password cannot be empty.": "Пароль не может быть пустым.",
-  "Your account has been deleted.": "Ваш аккаунт удалён."
+  "Your account has been deleted.": "Ваш аккаунт удалён.",
+  "all_products": "Все товары",
+  "out_of_stock": "Нет в наличии",
+  "No products found.": "Товары не найдены"
 }

@@ -27,22 +27,21 @@ class _CategoryContainerState extends State<CategoryContainer> {
           if (categoriesList.isEmpty) {
             return Container();
           } else {
-            return SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: categoriesList
-                    .map(
-                      (category) => CategoryBtn(
-                        imageBase64: category.imageCategory,
-                        name: category.nameCategory,
-                      ),
-                    )
-                    .toList(),
+            return SizedBox(
+              height: 78,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: categoriesList.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 4),
+                itemBuilder: (context, index) => CategoryBtn(
+                  imageBase64: categoriesList[index].imageCategory,
+                  name: categoriesList[index].nameCategory,
+                ),
               ),
             );
           }
         } else {
-          return CircularProgressIndicator(color: Colors.pinkAccent);
+          return const SizedBox(height: 78);
         }
       },
     );

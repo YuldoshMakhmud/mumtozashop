@@ -189,84 +189,88 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(18.0),
-        child: SizedBox(
-          height: 60,
-          child: ElevatedButton.icon(
-            onPressed: () async {
-              final userData = Provider.of<UserProvider>(
-                context,
-                listen: false,
-              );
-              final cartData = Provider.of<CartProvider>(
-                context,
-                listen: false,
-              );
-
-              if (_receiptFile == null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Please upload check/receipt.")),
+      // Android 15+ (edge-to-edge): tugma tizim navigatsiya paneli ostiga kirmasin
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.all(18.0),
+          child: SizedBox(
+            height: 60,
+            child: ElevatedButton.icon(
+              onPressed: () async {
+                final userData = Provider.of<UserProvider>(
+                  context,
+                  listen: false,
                 );
-                return;
-              }
+                final cartData = Provider.of<CartProvider>(
+                  context,
+                  listen: false,
+                );
 
-              User? currentUser = FirebaseAuth.instance.currentUser;
-              List productsList = cartData.productsList.asMap().entries.map((
-                entry,
-              ) {
-                int i = entry.key;
-                var prod = entry.value;
-                return {
-                  "id": prod.idProduct,
-                  "name": prod.nameProduct,
-                  "image": prod.imageProduct,
-                  "single_price": prod.new_price_Product,
-                  "total_price":
-                      prod.new_price_Product *
-                      cartData.cartItemsList[i].quantity,
-                  "quantity": cartData.cartItemsList[i].quantity,
+                if (_receiptFile == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Please upload check/receipt.")),
+                  );
+                  return;
+                }
+
+                User? currentUser = FirebaseAuth.instance.currentUser;
+                List productsList = cartData.productsList.asMap().entries.map((
+                  entry,
+                ) {
+                  int i = entry.key;
+                  var prod = entry.value;
+                  return {
+                    "id": prod.idProduct,
+                    "name": prod.nameProduct,
+                    "image": prod.imageProduct,
+                    "single_price": prod.new_price_Product,
+                    "total_price":
+                        prod.new_price_Product *
+                        cartData.cartItemsList[i].quantity,
+                    "quantity": cartData.cartItemsList[i].quantity,
+                  };
+                }).toList();
+
+                Map<String, dynamic> orderData = {
+                  "user_id": currentUser!.uid,
+                  "created_at": DateTime.now().millisecondsSinceEpoch,
+                  "name": userData.nameOfUser,
+                  "email": userData.emailOfUser,
+                  "address": userData.addressOfUser,
+                  "phone": userData.phoneNumberOfUser,
+                  "discount": discountValue,
+                  "total": cartData.totalCost - discountValue,
+                  "productsList": productsList,
+                  "status": "WAITING_FOR_PAYMENT",
                 };
-              }).toList();
 
-              Map<String, dynamic> orderData = {
-                "user_id": currentUser!.uid,
-                "created_at": DateTime.now().millisecondsSinceEpoch,
-                "name": userData.nameOfUser,
-                "email": userData.emailOfUser,
-                "address": userData.addressOfUser,
-                "phone": userData.phoneNumberOfUser,
-                "discount": discountValue,
-                "total": cartData.totalCost - discountValue,
-                "productsList": productsList,
-                "status": "WAITING_FOR_PAYMENT",
-              };
+                // Save order
+                await orderViewModel.saveNewOrderInfo(data: orderData);
+                await cartViewModel.clearCart();
 
-              // Save order
-              await orderViewModel.saveNewOrderInfo(data: orderData);
-              await cartViewModel.clearCart();
+                // Send Telegram message
+                await sendTelegramMessage(
+                  "New order from ${userData.nameOfUser}, total: ${cartData.totalCost - discountValue} UZS",
+                );
 
-              // Send Telegram message
-              await sendTelegramMessage(
-                "New order from ${userData.nameOfUser}, total: ${cartData.totalCost - discountValue} UZS",
-              );
+                // Navigate to OrdersPage
+                Navigator.pushReplacementNamed(context, "/orders");
 
-              // Navigate to OrdersPage
-              Navigator.pushReplacementNamed(context, "/orders");
-
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    "Order placed successfully. Wait for payment confirmation.",
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      "Order placed successfully. Wait for payment confirmation.",
+                    ),
                   ),
-                ),
-              );
-            },
-            icon: Icon(Icons.lock_outline),
-            label: Text("Place Order"),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.pinkAccent,
-              foregroundColor: Colors.white,
+                );
+              },
+              icon: Icon(Icons.lock_outline),
+              label: Text("Place Order"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.pinkAccent,
+                foregroundColor: Colors.white,
+              ),
             ),
           ),
         ),

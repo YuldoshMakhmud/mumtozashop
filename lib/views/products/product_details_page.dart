@@ -89,19 +89,22 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
                   SizedBox(height: 14),
 
-                  /// Price + Discount
-                  Row(
+                  /// Price + Discount (eski narx va foiz faqat chegirma bo'lsa)
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    runSpacing: 4,
                     children: [
-                      Text(
-                        "${args.formattedOldPrice} UZS",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.grey.shade700,
-                          decoration: TextDecoration.lineThrough,
+                      if (args.old_price_Product > args.new_price_Product)
+                        Text(
+                          "${args.formattedOldPrice} UZS",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.grey.shade700,
+                            decoration: TextDecoration.lineThrough,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 10),
                       Text(
                         "${args.formattedNewPrice} UZS",
                         style: TextStyle(
@@ -110,16 +113,25 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           color: Colors.black,
                         ),
                       ),
-                      SizedBox(width: 8),
-                      Icon(Icons.arrow_downward, color: Colors.green, size: 20),
-                      Text(
-                        "${commonViewModel.getDiscountPercentage(args.old_price_Product, args.new_price_Product)}%",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.pinkAccent,
+                      if (args.old_price_Product > args.new_price_Product)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.arrow_downward,
+                              color: Colors.green,
+                              size: 20,
+                            ),
+                            Text(
+                              "${commonViewModel.getDiscountPercentage(args.old_price_Product, args.new_price_Product)}%",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.pinkAccent,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
                     ],
                   ),
                   SizedBox(height: 14),
@@ -186,77 +198,81 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           ],
         ),
       ),
+      // Android 15+ (edge-to-edge): tugmalar tizim navigatsiya paneli ostiga kirmasin
       bottomNavigationBar: args.maxQuantityProduct != 0
-          ? Row(
-              children: [
-                // ADD TO CART BUTTON
-                SizedBox(
-                  height: 60,
-                  width: MediaQuery.of(context).size.width * 0.5,
-                  child: ElevatedButton.icon(
-                    onPressed: () async {
-                      // Internet tekshirish
-                      bool hasInternet = await checkInternetAndShowDialog();
-                      if (!hasInternet) return;
+          ? SafeArea(
+              top: false,
+              child: Row(
+                children: [
+                  // ADD TO CART BUTTON
+                  SizedBox(
+                    height: 60,
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        // Internet tekshirish
+                        bool hasInternet = await checkInternetAndShowDialog();
+                        if (!hasInternet) return;
 
-                      // Savatga qo'shish
-                      Provider.of<CartProvider>(
-                        context,
-                        listen: false,
-                      ).addItemDataToCart(
-                        CartModel(productID: args.idProduct, quantity: 1),
-                      );
+                        // Savatga qo'shish
+                        Provider.of<CartProvider>(
+                          context,
+                          listen: false,
+                        ).addItemDataToCart(
+                          CartModel(productID: args.idProduct, quantity: 1),
+                        );
 
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            "Item Added to your cart.",
-                            style: TextStyle(color: Colors.white),
-                          ).tr(),
-                          backgroundColor: Color(0xFFDD5D79),
-                        ),
-                      );
-                    },
-                    icon: const Icon(Icons.add_shopping_cart_outlined),
-                    label: Text("Add to Cart").tr(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.pinkAccent,
-                      foregroundColor: Colors.white,
-                      shape: const RoundedRectangleBorder(),
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              "Item Added to your cart.",
+                              style: TextStyle(color: Colors.white),
+                            ).tr(),
+                            backgroundColor: Color(0xFFDD5D79),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.add_shopping_cart_outlined),
+                      label: Text("Add to Cart").tr(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.pinkAccent,
+                        foregroundColor: Colors.white,
+                        shape: const RoundedRectangleBorder(),
+                      ),
                     ),
                   ),
-                ),
-                // BUY NOW BUTTON
-                SizedBox(
-                  height: 60,
-                  width: MediaQuery.of(context).size.width * 0.5,
-                  child: ElevatedButton.icon(
-                    onPressed: () async {
-                      // Internet tekshirish
-                      bool hasInternet = await checkInternetAndShowDialog();
-                      if (!hasInternet) return;
+                  // BUY NOW BUTTON
+                  SizedBox(
+                    height: 60,
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        // Internet tekshirish
+                        bool hasInternet = await checkInternetAndShowDialog();
+                        if (!hasInternet) return;
 
-                      // Savatga qo'shish
-                      Provider.of<CartProvider>(
-                        context,
-                        listen: false,
-                      ).addItemDataToCart(
-                        CartModel(productID: args.idProduct, quantity: 1),
-                      );
+                        // Savatga qo'shish
+                        Provider.of<CartProvider>(
+                          context,
+                          listen: false,
+                        ).addItemDataToCart(
+                          CartModel(productID: args.idProduct, quantity: 1),
+                        );
 
-                      // Checkout sahifasiga o'tish
-                      Navigator.pushNamed(context, "/checkout");
-                    },
-                    icon: const Icon(Icons.flash_on_outlined),
-                    label: Text("Buy Now").tr(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white70,
-                      foregroundColor: Colors.pinkAccent,
-                      shape: const RoundedRectangleBorder(),
+                        // Checkout sahifasiga o'tish
+                        Navigator.pushNamed(context, "/checkout");
+                      },
+                      icon: const Icon(Icons.flash_on_outlined),
+                      label: Text("Buy Now").tr(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white70,
+                        foregroundColor: Colors.pinkAccent,
+                        shape: const RoundedRectangleBorder(),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             )
           : const SizedBox(),
     );

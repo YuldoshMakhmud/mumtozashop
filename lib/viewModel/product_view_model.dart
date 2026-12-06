@@ -18,6 +18,11 @@ class ProductViewModel {
     return FirebaseFirestore.instance.collection("products").where("category", isEqualTo: categoryName.toLowerCase()).snapshots();
   }
 
+  /// Home sahifadagi "Barcha mahsulotlar" uchun
+  Stream<QuerySnapshot> fetchAllProducts() {
+    return FirebaseFirestore.instance.collection("products").snapshots();
+  }
+
   reduceProductQuantity({required String productId, required int quantity}) async {
     await FirebaseFirestore.instance
         .collection("products")

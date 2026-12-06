@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/all_products_container.dart';
 import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/bannerContainer/banner_container.dart';
 import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/category_container.dart';
 import 'package:mumtozashop/views/bottonNav/navPages/defaultPage/coupon_container.dart';
@@ -84,23 +85,25 @@ class _DefaultPageState extends State<DefaultPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 9),
+              // Tartib: 1) yuz terisi tahlili 2) banner 3) kategoriyalar 4) mahsulotlar
+              SizedBox(height: 4),
               SkinTestBanner(),
-              SizedBox(height: 21),
+              SizedBox(height: 16),
 
-              SegmentTitle(titleSegment: "exclusive_offers".tr()),
-              SizedBox(height: 9),
               PromoCarouselSliderContainer(),
-              SizedBox(height: 21),
+              SizedBox(height: 16),
+
+              CategoryContainer(),
+              SizedBox(height: 18),
+
+              SegmentTitle(titleSegment: "all_products".tr()),
+              SizedBox(height: 10),
+              AllProductsContainer(),
+              SizedBox(height: 24),
 
               SegmentTitle(titleSegment: "special_offers".tr()),
               SizedBox(height: 9),
               CouponContainer(),
-              SizedBox(height: 21),
-
-              SegmentTitle(titleSegment: "shop_by_category".tr()),
-              SizedBox(height: 9),
-              CategoryContainer(),
               SizedBox(height: 21),
 
               SegmentTitle(titleSegment: "top_picks_for_you".tr()),

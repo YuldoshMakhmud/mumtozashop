@@ -75,5 +75,8 @@
   "Cancel": "Bekor qilish",
   "Delete": "O‘chirish",
   "Password cannot be empty.": "Parol bo‘sh bo‘lishi mumkin emas",
-  "Your account has been deleted.": "Akkauntingiz o‘chirildi."
+  "Your account has been deleted.": "Akkauntingiz o‘chirildi.",
+  "all_products": "Barcha mahsulotlar",
+  "out_of_stock": "Tugagan",
+  "No products found.": "Mahsulot topilmadi"
 }

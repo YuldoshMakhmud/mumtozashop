@@ -2,54 +2,59 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-
-class CategoryBtn extends StatefulWidget {
-
+/// Home sahifadagi ixcham kategoriya tugmasi: dumaloq rasm va qisqa nom.
+class CategoryBtn extends StatelessWidget {
   final String imageBase64;
   final String name;
 
-  const CategoryBtn({super.key, required this.imageBase64, required this.name,});
+  const CategoryBtn({super.key, required this.imageBase64, required this.name});
 
-  @override
-  State<CategoryBtn> createState() => _CategoryBtnState();
-}
-
-class _CategoryBtnState extends State<CategoryBtn> {
   @override
   Widget build(BuildContext context) {
+    Widget image;
+    try {
+      image = Image.memory(
+        base64Decode(imageBase64),
+        fit: BoxFit.contain,
+        gaplessPlayback: true,
+      );
+    } catch (_) {
+      image = const Icon(Icons.category_outlined, color: Color(0xFFDD5D79));
+    }
 
-    final imageBytes = base64Decode(widget.imageBase64);
-
-    return GestureDetector(
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
       onTap: () {
-        Navigator.pushNamed(context, "/show_specific_products", arguments: {"name": widget.name,});
+        Navigator.pushNamed(
+          context,
+          "/show_specific_products",
+          // Nomni o'zgartirmasdan yuboramiz: mahsulotlar kategoriyaga aynan shu nom bilan bog'langan
+          arguments: {"name": name},
+        );
       },
-      child: Container(
-        margin: const EdgeInsets.all(4),
-        padding: const EdgeInsets.all(4),
-        height: 95,
-        width: 95,
-        decoration: BoxDecoration(
-          color: Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(20),
-        ),
+      child: SizedBox(
+        width: 68,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.memory(
-                imageBytes,
-                height: 50,
-                width: 50,
-                fit: BoxFit.contain,
+            Container(
+              height: 52,
+              width: 52,
+              padding: const EdgeInsets.all(9),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF0F5),
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.pink.shade100),
               ),
+              child: ClipOval(child: image),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 6),
             Text(
-              widget.name,
+              name.trim(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13),
+              style: const TextStyle(fontSize: 11.5, color: Color(0xFF444444)),
             ),
           ],
         ),
