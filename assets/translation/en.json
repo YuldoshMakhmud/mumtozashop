@@ -78,5 +78,17 @@
   "Your account has been deleted.": "Your account has been deleted.",
   "all_products": "All products",
   "out_of_stock": "Out of stock",
-  "No products found.": "No products found."
+  "No products found.": "No products found.",
+  "Email": "Email",
+  "checkout_bank_details": "Bank details",
+  "checkout_account": "Card number",
+  "checkout_account_copied": "Card number copied ✅",
+  "checkout_note": "Note: the order is accepted once the payment is verified.",
+  "checkout_choose_file": "Upload receipt",
+  "checkout_file_selected": "File selected",
+  "checkout_no_file": "No file selected",
+  "checkout_total": "Total payable",
+  "checkout_upload_required": "Please upload the payment receipt.",
+  "checkout_success": "Order placed. Wait for payment confirmation.",
+  "checkout_place_order": "Place order"
 }

@@ -78,5 +78,17 @@
   "Your account has been deleted.": "Akkauntingiz o‘chirildi.",
   "all_products": "Barcha mahsulotlar",
   "out_of_stock": "Tugagan",
-  "No products found.": "Mahsulot topilmadi"
+  "No products found.": "Mahsulot topilmadi",
+  "Email": "Email",
+  "checkout_bank_details": "Bank rekvizitlari",
+  "checkout_account": "Hisob raqam",
+  "checkout_account_copied": "Hisob raqam nusxalandi ✅",
+  "checkout_note": "Izoh: to‘lov tekshirilgach buyurtma qabul qilinadi.",
+  "checkout_choose_file": "Fayl tanlash",
+  "checkout_file_selected": "Fayl tanlandi",
+  "checkout_no_file": "Fayl tanlanmagan",
+  "checkout_total": "Jami to‘lov",
+  "checkout_upload_required": "Iltimos, to‘lov chekini yuklang.",
+  "checkout_success": "Buyurtma qabul qilindi. To‘lov tasdiqlanishini kuting.",
+  "checkout_place_order": "Buyurtma berish"
 }

@@ -78,5 +78,17 @@
   "Your account has been deleted.": "Ваш аккаунт удалён.",
   "all_products": "Все товары",
   "out_of_stock": "Нет в наличии",
-  "No products found.": "Товары не найдены"
+  "No products found.": "Товары не найдены",
+  "Email": "Эл. почта",
+  "checkout_bank_details": "Банковские реквизиты",
+  "checkout_account": "Номер карты",
+  "checkout_account_copied": "Номер карты скопирован ✅",
+  "checkout_note": "Примечание: заказ принимается после проверки оплаты.",
+  "checkout_choose_file": "Загрузить чек",
+  "checkout_file_selected": "Файл выбран",
+  "checkout_no_file": "Файл не выбран",
+  "checkout_total": "К оплате",
+  "checkout_upload_required": "Пожалуйста, загрузите чек об оплате.",
+  "checkout_success": "Заказ оформлен. Ожидайте подтверждения оплаты.",
+  "checkout_place_order": "Оформить заказ"
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,12 +65,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
       appBar: AppBar(
         backgroundColor: Color(0xFFDD5D79),
         title: Row(
-          children: const [
-            Icon(Icons.shopping_bag_outlined, color: Colors.white),
-            SizedBox(width: 8),
+          children: [
+            const Icon(Icons.shopping_bag_outlined, color: Colors.white),
+            const SizedBox(width: 8),
             Text(
-              "Checkout",
-              style: TextStyle(fontSize: 22, color: Colors.white),
+              "Checkout".tr(),
+              style: const TextStyle(fontSize: 22, color: Colors.white),
             ),
           ],
         ),
@@ -95,16 +96,16 @@ class _CheckoutPageState extends State<CheckoutPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Name: ${userData.nameOfUser}",
+                              "${"Name".tr()}: ${userData.nameOfUser}",
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                             SizedBox(height: 4),
-                            Text("Email: ${userData.emailOfUser}"),
+                            Text("${"Email".tr()}: ${userData.emailOfUser}"),
                             SizedBox(height: 4),
-                            Text("Phone: ${userData.phoneNumberOfUser}"),
+                            Text("${"Phone".tr()}: ${userData.phoneNumberOfUser}"),
                           ],
                         ),
                       ),
@@ -121,11 +122,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            Text(
+                              "checkout_bank_details".tr(),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
                             Row(
                               children: [
                                 Expanded(
                                   child: Text(
-                                    "Hisob raqam: 5614 6810 1284 4944 (UZCARD)\nYuldosheva",
+                                    "${"checkout_account".tr()}: 5614 6810 1284 4944 (UZCARD)\nYuldosheva",
                                   ),
                                 ),
                                 IconButton(
@@ -137,9 +146,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                       ),
                                     );
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
+                                      SnackBar(
                                         content: Text(
-                                          "Hisob raqam nusxalandi ✅",
+                                          "checkout_account_copied".tr(),
                                         ),
                                       ),
                                     );
@@ -148,9 +157,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                               ],
                             ),
 
-                            const Text(
-                              "Izoh: Buyurtma O'tkazmasi tekshirilib bo'lgach \nBuyurtma qabul qilinadi",
-                            ),
+                            Text("checkout_note".tr()),
                           ],
                         ),
                       ),
@@ -162,7 +169,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         ElevatedButton.icon(
                           onPressed: pickReceipt,
                           icon: Icon(Icons.upload_file),
-                          label: Text("Upload Check/Receipt"),
+                          label: Text("checkout_choose_file".tr()),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.pinkAccent,
                           ),
@@ -170,15 +177,15 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         SizedBox(width: 12),
                         _receiptFile != null
                             ? Text(
-                                "File selected",
+                                "checkout_file_selected".tr(),
                                 style: TextStyle(color: Colors.green),
                               )
-                            : Text("No file selected"),
+                            : Text("checkout_no_file".tr()),
                       ],
                     ),
                     SizedBox(height: 40),
                     Text(
-                      "Total Payable: ${cartData.totalCost - discountValue} UZS",
+                      "${"checkout_total".tr()}: ${cartData.totalCost - discountValue} UZS",
                       style: TextStyle(fontSize: 18),
                     ),
                     SizedBox(height: 40),
@@ -209,7 +216,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
                 if (_receiptFile == null) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Please upload check/receipt.")),
+                    SnackBar(content: Text("checkout_upload_required".tr())),
                   );
                   return;
                 }
@@ -259,14 +266,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
-                      "Order placed successfully. Wait for payment confirmation.",
-                    ),
+                    content: Text("checkout_success".tr()),
                   ),
                 );
               },
               icon: Icon(Icons.lock_outline),
-              label: Text("Place Order"),
+              label: Text("checkout_place_order".tr()),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.pinkAccent,
                 foregroundColor: Colors.white,
