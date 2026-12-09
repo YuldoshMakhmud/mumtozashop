@@ -218,7 +218,7 @@ class _ProfilePageState extends State<ProfilePage> {
               title: "Terms & Policy".tr(),
               onTap: () async {
                 final Uri url = Uri.parse(
-                  "https://sites.google.com/view/mumtozashop/home",
+                  "https://mumtozashop-98fe7.web.app/privacy.html",
                 );
                 if (!await launchUrl(url, mode: LaunchMode.platformDefault)) {
                   ScaffoldMessenger.of(context).showSnackBar(
