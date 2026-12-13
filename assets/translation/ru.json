@@ -90,5 +90,6 @@
   "checkout_total": "К оплате",
   "checkout_upload_required": "Пожалуйста, загрузите чек об оплате.",
   "checkout_success": "Заказ оформлен. Ожидайте подтверждения оплаты.",
-  "checkout_place_order": "Оформить заказ"
+  "checkout_place_order": "Оформить заказ",
+  "stock_left": "В наличии: {count} шт."
 }

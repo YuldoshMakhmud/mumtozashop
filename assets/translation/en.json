@@ -90,5 +90,6 @@
   "checkout_total": "Total payable",
   "checkout_upload_required": "Please upload the payment receipt.",
   "checkout_success": "Order placed. Wait for payment confirmation.",
-  "checkout_place_order": "Place order"
+  "checkout_place_order": "Place order",
+  "stock_left": "{count} left in stock"
 }

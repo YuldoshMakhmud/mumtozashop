@@ -90,5 +90,6 @@
   "checkout_total": "Jami to‘lov",
   "checkout_upload_required": "Iltimos, to‘lov chekini yuklang.",
   "checkout_success": "Buyurtma qabul qilindi. To‘lov tasdiqlanishini kuting.",
-  "checkout_place_order": "Buyurtma berish"
+  "checkout_place_order": "Buyurtma berish",
+  "stock_left": "Omborda {count} dona qoldi"
 }

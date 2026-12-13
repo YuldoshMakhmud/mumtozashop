@@ -151,8 +151,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       SizedBox(width: 6),
                       Text(
                         args.maxQuantityProduct == 0
-                            ? "Currently out of stock"
-                            : "Only ${args.maxQuantityProduct} left — order soon!",
+                            ? "out_of_stock".tr()
+                            : "stock_left".tr(namedArgs: {"count": "${args.maxQuantityProduct}"}),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
@@ -181,7 +181,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           padding: EdgeInsets.only(right: 12.0),
                           child: Text(
                             args.descriptionProduct,
-                            textAlign: TextAlign.justify,
+                            textAlign: TextAlign.start,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
