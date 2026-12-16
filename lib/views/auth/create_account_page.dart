@@ -76,8 +76,16 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
-                  validator: (value) =>
-                      value!.isEmpty ? "Email cannot be empty." : null,
+                  validator: (value) {
+                    final email = value!.trim();
+                    if (email.isEmpty) return "Email cannot be empty.".tr();
+                    if (!RegExp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$").hasMatch(email)) {
+                      return "email_invalid".tr();
+                    }
+                    return null;
+                  },
+                  keyboardType: TextInputType.emailAddress,
+                  autocorrect: false,
                   controller: emailTextEditingController,
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
@@ -118,21 +126,16 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                             passwordTextEditingController.text.trim(),
                           )
                           .then((status) {
+                            if (!context.mounted) return;
                             if (status == "SignUp Successful") {
                               // Yangi foydalanuvchi ma'lumotlarini yuklash (login'dagi kabi)
                               Provider.of<UserProvider>(context, listen: false).getUserData();
 
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    "Your Account Created Successfully.",
-                                  ),
-                                ),
-                              );
-
-                              Navigator.restorablePushNamedAndRemoveUntil(
+                              // Tasdiqlash havolasi yuborildi: email tasdiqlanmaguncha
+                              // foydalanuvchi shu sahifada kutadi
+                              Navigator.pushNamedAndRemoveUntil(
                                 context,
-                                "/home",
+                                "/verify_email",
                                 (route) => false,
                               );
                             } else {

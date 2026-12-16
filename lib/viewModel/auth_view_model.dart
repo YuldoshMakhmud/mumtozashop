@@ -9,9 +9,18 @@ class AuthViewModel {
 
   createUserAccountWithEmailAndPassword(String name, String userEmail, String userPassword) async {
     try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(email: userEmail, password: userPassword);
+      final credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(email: userEmail, password: userPassword);
 
       await storeUserData(name: name, userEmail: userEmail);
+
+      // Email haqiqatan foydalanuvchiniki ekanini tekshirish: Firebase tasdiqlash
+      // havolasini yuboradi. Tasdiqlanmaguncha ilova VerifyEmailPage'da qoladi.
+      try {
+        await credential.user?.sendEmailVerification();
+      } catch (ecp) {
+        // Yuborilmasa ham hisob yaratilgan: VerifyEmailPage'da qayta yuborish mumkin
+        print("failed to send verification email: $ecp");
+      }
 
       return "SignUp Successful";
     } on FirebaseAuthException catch (ecp) {
@@ -36,10 +45,16 @@ class AuthViewModel {
 
   loginWithEmailAndPassword(String userEmail, String userPassword, BuildContext context) async {
     try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
           email: userEmail,
           password: userPassword
       );
+
+      // Emailni tasdiqlamagan (masalan, soxta email bilan ochilgan) hisob
+      // ilovaga kirmaydi: avval tasdiqlash sahifasiga yo'naltiriladi
+      if (credential.user != null && !credential.user!.emailVerified) {
+        return "Email Not Verified";
+      }
 
       Provider.of<UserProvider>(context, listen: false).getUserData();
 

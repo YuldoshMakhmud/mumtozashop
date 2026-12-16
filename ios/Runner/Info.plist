@@ -6,6 +6,8 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>To'lov chekini yuklash uchun galereyadan rasm tanlanadi.</string>
 	<key>CFBundleDisplayName</key>
 	<string>M cosmetics</string>
 	<key>CFBundleExecutable</key>

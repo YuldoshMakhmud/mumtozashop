@@ -11,6 +11,7 @@ import 'package:mumtozashop/providers/user_provider.dart';
 import 'package:mumtozashop/views/auth/check_user_status.dart';
 import 'package:mumtozashop/views/auth/create_account_page.dart';
 import 'package:mumtozashop/views/auth/login_page.dart';
+import 'package:mumtozashop/views/auth/verify_email_page.dart';
 import 'package:mumtozashop/views/bottonNav/home_page.dart';
 import 'package:mumtozashop/views/bottonNav/navPages/cart_page.dart';
 import 'package:mumtozashop/views/bottonNav/navPages/orders/order_details_page.dart';
@@ -76,6 +77,7 @@ class MyApp extends StatelessWidget {
           "/": (context) => CheckUserStatus(),
           "/login": (context) => LoginPage(),
           "/signup": (context) => CreateAccountPage(),
+          "/verify_email": (context) => const VerifyEmailPage(),
           "/home": (context) => HomePage(),
           "/show_specific_products": (context) => ShowProductsPage(),
           "/product_details": (context) => ProductDetailsPage(),

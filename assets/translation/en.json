@@ -91,5 +91,19 @@
   "checkout_upload_required": "Please upload the payment receipt.",
   "checkout_success": "Order placed. Wait for payment confirmation.",
   "checkout_place_order": "Place order",
-  "stock_left": "{count} left in stock"
+  "stock_left": "{count} left in stock",
+  "email_invalid": "Enter a valid email address",
+  "verify_title": "Verify your email",
+  "verify_body": "We sent a verification link to the address below. Open the email and tap the link, then the app opens by itself.",
+  "verify_spam_hint": "Can't find it? Check your Spam folder.",
+  "verify_check": "I've verified",
+  "verify_resend": "Resend link",
+  "verify_resend_in": "Resend in {seconds} s",
+  "verify_other_account": "Use a different email",
+  "verify_sent": "Verification link sent",
+  "verify_not_yet": "Email is not verified yet. Tap the link in the email.",
+  "verify_too_many": "Too many attempts. Please try again later.",
+  "verify_success": "Email verified ✅",
+  "checkout_sending": "Sending…",
+  "checkout_error": "The order was not sent. Check your internet connection and try again."
 }

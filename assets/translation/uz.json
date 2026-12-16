@@ -91,5 +91,19 @@
   "checkout_upload_required": "Iltimos, to‘lov chekini yuklang.",
   "checkout_success": "Buyurtma qabul qilindi. To‘lov tasdiqlanishini kuting.",
   "checkout_place_order": "Buyurtma berish",
-  "stock_left": "Omborda {count} dona qoldi"
+  "stock_left": "Omborda {count} dona qoldi",
+  "email_invalid": "Email noto‘g‘ri yozilgan",
+  "verify_title": "Emailingizni tasdiqlang",
+  "verify_body": "Quyidagi manzilga tasdiqlash havolasini yubordik. Xatni ochib, havolani bosing. Keyin ilova o‘zi ochiladi.",
+  "verify_spam_hint": "Xat kelmasa, «Spam» papkasini ham tekshiring.",
+  "verify_check": "Tasdiqladim",
+  "verify_resend": "Havolani qayta yuborish",
+  "verify_resend_in": "Qayta yuborish: {seconds} s",
+  "verify_other_account": "Boshqa email bilan kirish",
+  "verify_sent": "Tasdiqlash havolasi yuborildi",
+  "verify_not_yet": "Email hali tasdiqlanmagan. Xatdagi havolani bosing.",
+  "verify_too_many": "Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.",
+  "verify_success": "Email tasdiqlandi ✅",
+  "checkout_sending": "Yuborilmoqda…",
+  "checkout_error": "Buyurtma yuborilmadi. Internetni tekshirib, qayta urinib ko‘ring."
 }

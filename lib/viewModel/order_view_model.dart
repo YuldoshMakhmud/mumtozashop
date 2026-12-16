@@ -2,8 +2,27 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class OrderViewModel {
-  saveNewOrderInfo({required Map<String, dynamic> data}) async {
-    await FirebaseFirestore.instance.collection("orders").add(data);
+  Future<DocumentReference> saveNewOrderInfo({
+    required Map<String, dynamic> data,
+  }) {
+    return FirebaseFirestore.instance.collection("orders").add(data);
+  }
+
+  /// To'lov cheki rasmi alohida hujjatda saqlanadi (buyurtmalar ro'yxati
+  /// og'irlashmasin): order_receipts/{orderId}. Admin panelda ko'rinadi.
+  Future<void> saveOrderReceipt({
+    required String orderId,
+    required String imageBase64,
+  }) {
+    return FirebaseFirestore.instance
+        .collection("order_receipts")
+        .doc(orderId)
+        .set({
+          "order_id": orderId,
+          "user_id": FirebaseAuth.instance.currentUser!.uid,
+          "created_at": DateTime.now().millisecondsSinceEpoch,
+          "image": imageBase64,
+        });
   }
 
   Stream<QuerySnapshot> fetchOrders() {

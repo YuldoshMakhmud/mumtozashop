@@ -15,8 +15,11 @@ class _CheckUserStatusState extends State<CheckUserStatus> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((c) {
-      if (FirebaseAuth.instance.currentUser == null) {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) {
         Navigator.pushReplacementNamed(context, "/login");
+      } else if (!user.emailVerified) {
+        Navigator.pushReplacementNamed(context, "/verify_email");
       } else {
         Navigator.pushReplacementNamed(context, "/home");
       }

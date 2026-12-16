@@ -50,9 +50,11 @@ class _LoginPageState extends State<LoginPage> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: TextFormField(
-                        validator: (value) => value!.isEmpty
+                        validator: (value) => value!.trim().isEmpty
                             ? "Email cannot be empty.".tr()
                             : null,
+                        keyboardType: TextInputType.emailAddress,
+                        autocorrect: false,
                         controller: emailTextEditingController,
                         decoration: const InputDecoration(
                           border: OutlineInputBorder(),
@@ -93,6 +95,17 @@ class _LoginPageState extends State<LoginPage> {
                                   context,
                                 )
                                 .then((status) {
+                                  if (!context.mounted) return;
+                                  if (status == "Email Not Verified") {
+                                    // Ilgari tasdiqlamagan hisob: havolani yangidan yuboramiz
+                                    Navigator.pushNamedAndRemoveUntil(
+                                      context,
+                                      "/verify_email",
+                                      (route) => false,
+                                      arguments: {"send": true},
+                                    );
+                                    return;
+                                  }
                                   if (status == "Login Successful") {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
